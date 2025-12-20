@@ -1,9 +1,13 @@
 program control_room
     USE :: input_parser
+    USE :: matrix_ops
     implicit none
     character(len=100) :: infile_name, outfile_name, supportfile_name
     logical :: correctness
     integer :: calc_type
+    integer :: m, n 
+    double precision, dimension(:,:), allocatable :: coef_mat, RHS
+        
 
     ! ---------------------------------------------------------------
     ! Variable declaration
@@ -11,6 +15,9 @@ program control_room
     ! supportfile_name - holds the name of additional files needed for the calculation
     ! correctness - logical used to determine if input file is formatted correctly
     ! calc_type - informs calc_type on which calculation to perform 
+    ! m, n - variables for matrix dimensions
+    ! coef_mat -  coefficient matrix for system of equations
+    ! RHS - RHS vector for system of equations
     ! ---------------------------------------------------------------
 
     print *, "Enter input file name: "
@@ -23,5 +30,11 @@ program control_room
         stop 1
     end if 
 
-    print *, supportfile_name
+    call read_SOE(supportfile_name, correctness, m, n, coef_mat, RHS)
+
+    if (.not. correctness) then 
+        print *, "code exited due to input errors"
+        stop 1
+    end if 
+
 end program control_room
