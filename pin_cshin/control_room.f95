@@ -1,5 +1,6 @@
 program control_room
     USE :: input_parser
+    USE :: System_of_equations
     USE :: matrix_ops
     implicit none
     character(len=100) :: infile_name, outfile_name, supportfile_name
@@ -36,5 +37,7 @@ program control_room
         print *, "code exited due to input errors"
         stop 1
     end if 
+
+    C = LU_factorization(coef_mat, RHS)
 
 end program control_room
