@@ -8,7 +8,8 @@ purpose is to help me lean new things about numerical methods.
 
 How to compile:
 gfortran -c .\input_parser.f95
-gfortran -o PIN_CSHN .\control_room.f95 .\input_parser.o
+gfortran -c .\matrix_operations.f95
+gfortran -o PIN_CSHN .\control_room.f95 .\input_parser.o .\matrix_operations.o
 
 The capabilities of PIN CSHN are as follows:
 1. 

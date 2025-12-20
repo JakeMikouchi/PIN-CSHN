@@ -6,7 +6,7 @@ program control_room
     logical :: correctness
     integer :: calc_type
     integer :: m, n 
-    double precision, dimension(:,:), allocatable :: coef_mat, RHS
+    double precision, dimension(:,:), allocatable :: coef_mat, RHS, C
         
 
     ! ---------------------------------------------------------------
