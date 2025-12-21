@@ -2,7 +2,7 @@ MODULE System_of_equations
     implicit none
     contains 
     function LU_factorization(coef_mat, RHS) result(sol_vect)
-        double precision, dimension(:,:), allocatable :: coef_mat, RHS, sol_vect, L, U
+        double precision, dimension(:,:), allocatable :: coef_mat, RHS, sol_vect, L, U, y
         integer :: m, n, i, j, k
         double precision :: sum 
 
@@ -12,6 +12,7 @@ MODULE System_of_equations
         ! i, j, k - iterative variable
         ! coef_mat -  coefficient matrix for system of equations
         ! RHS - RHS vector for system of equations
+        ! y - intermidiate solution vector
         ! sol_vect - result of LU factorization
         ! sum - dummy variable used for summations
         ! ---------------------------------------------------------------
@@ -21,6 +22,8 @@ MODULE System_of_equations
 
         allocate(L(1:m, 1:n))
         allocate(U(1:m, 1:n))
+
+        ! Doolittle Algorithm for LU decomposition
 
         do i = 1, m 
             do j = 1, n 
@@ -58,18 +61,38 @@ MODULE System_of_equations
             end do
         end do
 
-        print *, "U "
-        do i = 1, m 
-            print *, U(i, :)
-        end do
-
-        print *, "  "
-
-        print *, "L "
-        do i = 1, m 
-            print *, L(i, :)
-        end do
-
+        allocate(y(1:m, 1:1))
         allocate(sol_vect(1:m, 1:1))
+
+        ! forward substitution
+        do i = 1, m 
+            if (i==1) then 
+                y(1,1) = RHS(1,1) / L(1,1)
+            end if
+
+            if (i > 1) then 
+                sum = 0.0 
+                do j = 1, i-1
+                    sum = sum + L(i,j) * y(j,1)
+                end do
+                y(i,1) = (RHS(i,1) - sum) / L(i,i)
+            end if
+        end do
+
+        ! backward substitution
+        do i = m, 1, -1 
+            if (i < m) then 
+                sum = 0.0 
+                do j = i+1, m 
+                    sum = sum + U(i,j) * sol_vect(j,1)
+                end do
+                sol_vect(i,1) = (y(i,1) - sum) / U(i,i) 
+            end if
+
+            if (i==m) then 
+                sol_vect(m,1) = y(i,1) / U(i,i)
+            end if
+        end do
+
     end function
 end MODULE System_of_equations

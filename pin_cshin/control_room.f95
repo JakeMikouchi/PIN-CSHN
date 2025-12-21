@@ -7,7 +7,7 @@ program control_room
     logical :: correctness
     integer :: calc_type
     integer :: m, n 
-    double precision, dimension(:,:), allocatable :: coef_mat, RHS, C
+    double precision, dimension(:,:), allocatable :: coef_mat, RHS, sol_vect
         
 
     ! ---------------------------------------------------------------
@@ -19,6 +19,7 @@ program control_room
     ! m, n - variables for matrix dimensions
     ! coef_mat -  coefficient matrix for system of equations
     ! RHS - RHS vector for system of equations
+    ! sol_vect -  solution vector for system of equations
     ! ---------------------------------------------------------------
 
     print *, "Enter input file name: "
@@ -31,13 +32,24 @@ program control_room
         stop 1
     end if 
 
-    call read_SOE(supportfile_name, correctness, m, n, coef_mat, RHS)
 
-    if (.not. correctness) then 
-        print *, "code exited due to input errors"
-        stop 1
-    end if 
+    if (calc_type == 1) then 
+        call read_SOE(supportfile_name, correctness, m, n, coef_mat, RHS)
 
-    C = LU_factorization(coef_mat, RHS)
+        if (.not. correctness) then 
+            print *, "code exited due to input errors"
+            stop 1
+        end if 
+    end if
 
+    if (calc_type == 1) then 
+        sol_vect = LU_factorization(coef_mat, RHS)
+    end if
+
+    print *, "solution: "
+    do n = 1, m 
+        print *, sol_vect(n,1)
+    end do
+
+    
 end program control_room
