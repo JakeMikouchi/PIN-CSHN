@@ -2,6 +2,7 @@ program control_room
     USE :: input_parser
     USE :: System_of_equations
     USE :: matrix_ops
+    USE :: output_writer
     implicit none
     character(len=100) :: infile_name, outfile_name, supportfile_name
     logical :: correctness
@@ -43,13 +44,12 @@ program control_room
     end if
 
     if (calc_type == 1) then 
-        sol_vect = LU_factorization(coef_mat, RHS)
+        sol_vect = LUP_factorization(coef_mat, RHS)
     end if
 
-    print *, "solution: "
-    do n = 1, m 
-        print *, sol_vect(n,1)
-    end do
+    if (calc_type == 1) then 
+        call SOE_out(calc_type, coef_mat, RHS, sol_vect)
+    end if
 
     
 end program control_room

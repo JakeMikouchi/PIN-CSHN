@@ -9,8 +9,11 @@ purpose is to help me lean new things about numerical methods.
 How to compile:
 gfortran -c .\input_parser.f95
 gfortran -c .\matrix_operations.f95
-gfortran -o PIN_CSHN .\control_room.f95 .\input_parser.o .\matrix_operations.o
+gfortran -c .\System_of_equations.f95
+gfortran -c .\output_writer.f95
+
+gfortran -o PIN_CSHN .\control_room.f95 .\input_parser.o .\matrix_operations.o .\System_of_equations.o .\output_writer.o
 
 The capabilities of PIN CSHN are as follows:
-1. 
+1. solving system of equations using LUP factorization 
 
